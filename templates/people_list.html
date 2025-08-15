@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>People List</title>
+    <style>
+        table { border-collapse: collapse; width: 100%; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: center; }
+        th { background-color: #f2f2f2; }
+        img { width: 50px; height: 50px; object-fit: cover; }
+    </style>
+</head>
+<body>
+    <h1>People List</h1>
+    <table>
+        <tr>
+            <th>Rasm</th>
+            <th>Ism</th>
+            <th>Familiya</th>
+            <th>Telefon</th>
+            <th>Izoh</th>
+        </tr>
+        {% for person in people %}
+        <tr>
+            <td><img src="{{ person.photo.url }}" alt="{{ person.first_name }}"></td>
+            <td>{{ person.first_name }}</td>
+            <td>{{ person.last_name }}</td>
+            <td>{{ person.phone }}</td>
+            <td>
+                {% if person.phone.startswith('+998') %}
+                    🇺🇿
+                {% else %}
+                    🌍
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>
